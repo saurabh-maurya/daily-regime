@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saurabh's 12-Week Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #f2f5fb;
+    --card: #ffffff;
+    --border: #d9e1ef;
+    --accent1: #c18600;
+    --accent2: #0f8a5a;
+    --accent3: #2f6fd6;
+    --accent4: #c7435a;
+    --text: #182033;
+    --muted: #5f6b82;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ─── NOISE TEXTURE overlay ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.08;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; z-index: 1;
+    padding: 60px 24px 40px;
+    text-align: center;
+    background: linear-gradient(160deg, #ffffff 0%, #eef3fb 60%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(193,134,0,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent1); font-weight: 600;
+    border: 1px solid rgba(240,192,64,0.3);
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent1); }
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    margin-left: auto; margin-right: auto;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    margin-top: 30px;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+  .stat-pill strong { color: var(--accent2); }
+
+  /* ─── NAV ─── */
+  .nav-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(246,248,252,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav-inner {
+    display: flex; gap: 0;
+    min-width: max-content;
+    padding: 0 16px;
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 16px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn.active, .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { border-bottom-color: var(--accent1); }
+
+  /* ─── LAYOUT ─── */
+  .main { position: relative; z-index: 1; }
+  .tab-panel { display: none; padding: 32px 16px 60px; max-width: 900px; margin: 0 auto; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SECTION HEADING ─── */
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .section-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    font-weight: 800; margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .section-heading .hl { color: var(--accent2); }
+  .section-heading .hl-g { color: var(--accent2); }
+  .section-heading .hl-y { color: var(--accent1); }
+  .section-heading .hl-r { color: var(--accent4); }
+  .section-heading .hl-b { color: var(--accent3); }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .dot-y { background: var(--accent1); }
+  .dot-g { background: var(--accent2); }
+  .dot-b { background: var(--accent3); }
+  .dot-r { background: var(--accent4); }
+
+  /* ─── ALERT ─── */
+  .alert {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(193,134,0,0.09);
+    border: 1px solid rgba(193,134,0,0.28);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;
+    font-size: 14px; color: #8e6200;
+  }
+  .alert.green { background: rgba(15,138,90,0.08); border-color: rgba(15,138,90,0.26); color: #0f6b46; }
+  .alert.red { background: rgba(199,67,90,0.09); border-color: rgba(199,67,90,0.3); color: #9d1f3b; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── TABLE ─── */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: #f4f7fd;
+    padding: 10px 12px; text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e7edf8;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7faff; }
+  td:first-child { color: var(--accent2); font-weight: 500; }
+  td.stop { color: var(--accent4); }
+  td.bold { color: var(--accent1); font-weight: 600; }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:600px){ .grid-2 { grid-template-columns: 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  @media(max-width:680px){ .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:420px){ .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ─── METRIC BOXES ─── */
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--accent1);
+    margin-bottom: 4px;
+  }
+  .metric-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ─── DAY CARDS ─── */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .day-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-header:hover { background: #f7faff; }
+  .day-name {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px;
+  }
+  .day-tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .tag-upper { background: rgba(47,111,214,0.12); color: var(--accent3); }
+  .tag-lower { background: rgba(15,138,90,0.12); color: var(--accent2); }
+  .tag-full  { background: rgba(193,134,0,0.13); color: var(--accent1); }
+  .tag-rest  { background: #edf2fb; color: var(--muted); }
+  .day-body { padding: 0 18px 18px; display: none; }
+  .day-body.open { display: block; }
+  .chev { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+  .day-header.open .chev { transform: rotate(180deg); }
+
+  /* ─── MEAL BLOCK ─── */
+  .meal-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .meal-block.lunch { border-left-color: var(--accent1); }
+  .meal-block.dinner { border-left-color: var(--accent3); }
+  .meal-block.snack { border-left-color: var(--accent4); }
+  .meal-time {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .meal-title {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  /* ─── PILLS ─── */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    font-size: 12px; padding: 4px 12px; border-radius: 20px;
+    border: 1px solid var(--border); color: #4f5d78;
+  }
+  .pill.y { border-color: rgba(193,134,0,0.36); color: var(--accent1); background: rgba(193,134,0,0.08); }
+  .pill.g { border-color: rgba(15,138,90,0.36); color: var(--accent2); background: rgba(15,138,90,0.08); }
+  .pill.r { border-color: rgba(199,67,90,0.35); color: var(--accent4); background: rgba(199,67,90,0.08); }
+  .pill.b { border-color: rgba(47,111,214,0.34); color: var(--accent3); background: rgba(47,111,214,0.08); }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e9eef9;
+    font-size: 14px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot {
+    position: absolute; left: -24px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent1); border: 2px solid var(--bg);
+    flex-shrink: 0;
+  }
+  .tl-dot.g { background: var(--accent2); }
+  .tl-dot.b { background: var(--accent3); }
+  .tl-time { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+  .tl-content { font-size: 14px; }
+  .tl-amount { font-size: 13px; color: var(--accent2); margin-top: 3px; }
+
+  /* ─── BADGE GRID for supplements ─── */
+  .supp-row {
+    display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;
+    padding: 10px 0; border-bottom: 1px solid #e9eef9;
+    font-size: 14px;
+  }
+  .supp-row:last-child { border-bottom: none; }
+  .supp-time-badge {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: rgba(193,134,0,0.1); color: var(--accent1);
+    border: 1px solid rgba(193,134,0,0.25);
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .supp-name { font-weight: 500; }
+  .supp-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── GROOMING routine blocks ─── */
+  .routine-step {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 9px 0; border-bottom: 1px solid #e9eef9;
+  }
+  .routine-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(193,134,0,0.15); color: var(--accent1);
+    font-size: 12px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; }
+  .step-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── PROGRESS RING (decorative) ─── */
+  .week-band {
+    background: linear-gradient(90deg, rgba(193,134,0,0.12), rgba(15,138,90,0.07));
+    border: 1px solid rgba(193,134,0,0.24);
+    border-radius: 10px; padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .wk-num {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.8rem;
+    color: var(--accent1); flex-shrink: 0; line-height: 1;
+  }
+  .wk-label { font-size: 13px; color: var(--muted); }
+  .wk-desc { font-size: 14px; font-weight: 500; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 30px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .tab-panel { animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SKIP ICE BATH note ─── */
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 52px 18px 34px; }
+    .hero-stats { gap: 10px; }
+    .tab-panel { padding: 26px 14px 52px; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-btn { padding: 13px 14px; font-size: 12px; }
+    .card { padding: 18px 14px; }
+    .day-header { padding: 12px 14px; }
+    .day-body { padding: 0 14px 14px; }
+    .week-band { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .supp-row { flex-direction: column; gap: 6px; }
+    .routine-step { gap: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { letter-spacing: -0.4px; }
+    .hero-sub { font-size: 14px; }
+    .stat-pill { width: 100%; text-align: center; }
+    .tbl-wrap table { min-width: 560px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">12-Week Transformation Plan</div>
+  <h1>Saurabh's <span>Complete</span><br/>Health Blueprint</h1>
+  <p class="hero-sub">Nutrition · Workout · Grooming · Supplements — all in one place.</p>
+  <div class="hero-stats">
+    <span class="stat-pill">🏋️ <strong>5 days/week</strong> gym</span>
+    <span class="stat-pill">⚡ <strong>120–135g</strong> protein/day</span>
+    <span class="stat-pill">🔥 <strong>1,750–1,900</strong> kcal</span>
+    <span class="stat-pill">🚶 <strong>6,000 → 9,000</strong> steps</span>
+    <span class="stat-pill">⏱️ 75.4 kg · 5'3" · 28–32 yrs</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showTab('nutrition',this)">🥗 Nutrition</button>
+    <button class="nav-btn" onclick="showTab('workout',this)">💪 Workout</button>
+    <button class="nav-btn" onclick="showTab('grooming',this)">✨ Grooming</button>
+    <button class="nav-btn" onclick="showTab('supplements',this)">💊 Supplements</button>
+    <button class="nav-btn" onclick="showTab('tracking',this)">📊 Tracking</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════
+     TAB 1 — NUTRITION
+═══════════════════════════════════════════════ -->
+<section id="tab-nutrition" class="tab-panel active">
+
+  <p class="section-title">Week 1–12</p>
+  <h2 class="section-heading">Nutrition &amp; <span class="hl-y">Meal Plan</span></h2>
+
+  <div class="alert">
+    <span class="alert-icon">⚠️</span>
+    <div>Blood report shows low Vitamin D, low B12, high hsCRP, low HDL, mildly high triglycerides/LDL. This plan targets fat loss, inflammation control, and digestion together.</div>
+  </div>
+
+  <!-- Daily targets -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Daily Targets</div>
+    <div class="grid-3">
+      <div class="metric-box"><div class="metric-val">1,750–1,900</div><div class="metric-lbl">Calories (kcal)</div></div>
+      <div class="metric-box"><div class="metric-val">120–135g</div><div class="metric-lbl">Protein</div></div>
+      <div class="metric-box"><div class="metric-val">160–200g</div><div class="metric-lbl">Carbs</div></div>
+      <div class="metric-box"><div class="metric-val">45–60g</div><div class="metric-lbl">Fat</div></div>
+      <div class="metric-box"><div class="metric-val">2.5–3L</div><div class="metric-lbl">Water</div></div>
+      <div class="metric-box"><div class="metric-val">6,000+</div><div class="metric-lbl">Steps/day</div></div>
+    </div>
+  </div>
+
+  <!-- 7-day reset -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-r"></span>7-Day Bloating Reset — Pause These</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Pause for 7 days</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="stop">Whey Concentrate</td><td>Lactose/sweeteners trigger bloating</td></tr>
+        <tr><td class="stop">Diet Coke / Zero Soda</td><td>Carbonation = gas &amp; burping</td></tr>
+        <tr><td class="stop">Sugar-free gum</td><td>Worsens bloating in sensitive people</td></tr>
+        <tr><td class="stop">Rajma, Chole, Sprouts</td><td>High-fermentation foods</td></tr>
+        <tr><td class="stop">Fried / Oily food</td><td>Main acidity trigger</td></tr>
+      </tbody>
+    </table></div>
+    <div class="alert red" style="margin-top:14px; margin-bottom:0;">
+      <span class="alert-icon">🧪</span>
+      <div><strong>Whey test:</strong> After 7 days — if bloating improved, switch to Whey Isolate. If no change, reintroduce carefully. If bloating returns, avoid concentrate long-term.</div>
+    </div>
+  </div>
+
+  <!-- Portion guide -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-g"></span>Post-Cooked Portion Guide</div>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;">🍚 Carbs</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Food</th><th>Portion</th></tr></thead>
+          <tbody>
+            <tr><td>1 Roti/phulka</td><td>45–50 g</td></tr>
+            <tr><td>2 Rotis</td><td>90–100 g</td></tr>
+            <tr><td>Cooked rice</td><td>120–150 g</td></tr>
+            <tr><td>Poha / Upma</td><td>220–250 g</td></tr>
+            <tr><td>Idli (2–3)</td><td>120–180 g</td></tr>
+            <tr><td>Paratha (1 medium)</td><td>80–100 g</td></tr>
+            <tr><td>Bread (2 slices)</td><td>50–60 g</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;">🥚 Protein</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Food</th><th>Portion</th></tr></thead>
+          <tbody>
+            <tr><td>Egg whites (5)</td><td>150–170 g cooked</td></tr>
+            <tr><td>Whole egg (1)</td><td>45–50 g</td></tr>
+            <tr><td>Paneer</td><td>80–100 g</td></tr>
+            <tr><td>Greek yogurt / Hung curd</td><td>200 g</td></tr>
+            <tr><td>Normal curd</td><td>200–250 g</td></tr>
+            <tr><td>Chicken tikka/tandoori</td><td>150–170 g cooked</td></tr>
+            <tr><td>Dal (during reset)</td><td>80–120 g only</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meal structure -->
+  <p class="section-title" style="margin-top:28px;">Daily Meals</p>
+  <h3 class="section-heading" style="font-size:1.3rem;">Sample <span class="hl">Meal Day</span></h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">6:00 AM — Workout</div>
+      <div class="tl-content">💧 Water only: 300–500 ml. No pre-workout needed — energy is good fasted.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot g"></div>
+      <div class="tl-time">8:30 AM — Breakfast</div>
+      <div class="tl-content">Poha + Egg whites + Curd</div>
+      <div class="tl-amount">Poha 230g · 5 egg whites · Curd 150–200g</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot b"></div>
+      <div class="tl-time">1:30 PM — Office Lunch</div>
+      <div class="tl-content">2 Rotis + Sabzi + Dal + Curd</div>
+      <div class="tl-amount">Rotis 90–100g · Sabzi 250g · Dal 100g · Curd 150g</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">5:30 PM — Snack (only if needed)</div>
+      <div class="tl-content">Makhana 25g OR 1 fruit</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot g"></div>
+      <div class="tl-time">8:30–10 PM — Dinner</div>
+      <div class="tl-content">2 Rotis + Sabzi + Egg whites + Dal (max)</div>
+      <div class="tl-amount">Rotis 90–100g · Sabzi 250g · 3–5 egg whites · Dal max 80–100g</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot b"></div>
+      <div class="tl-time">Late craving</div>
+      <div class="tl-content">Curd/Greek yogurt 150–200g OR Makhana 25g</div>
+    </div>
+  </div>
+
+  <!-- Breakfast options -->
+  <div class="card" style="margin-top:24px;">
+    <div class="card-title"><span class="dot dot-g"></span>Breakfast Options (Pick One)</div>
+    <div class="grid-2">
+      <div class="meal-block">
+        <div class="meal-time">Option A</div>
+        <div class="meal-title">🍛 Poha</div>
+        <div class="pills">
+          <span class="pill g">Poha 220–250g</span>
+          <span class="pill y">5 egg whites</span>
+          <span class="pill">Curd 150–200g</span>
+        </div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-time">Option B</div>
+        <div class="meal-title">🫕 Upma</div>
+        <div class="pills">
+          <span class="pill g">Upma 220–250g</span>
+          <span class="pill y">5 egg whites</span>
+          <span class="pill">Curd 150–200g</span>
+        </div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-time">Option C</div>
+        <div class="meal-title">🫔 Idli</div>
+        <div class="pills">
+          <span class="pill g">2–3 idli</span>
+          <span class="pill">Sambar 100–150g</span>
+          <span class="pill y">5 egg whites</span>
+        </div>
+      </div>
+      <div class="meal-block">
+        <div class="meal-time">Option D</div>
+        <div class="meal-title">🫓 Paratha</div>
+        <div class="pills">
+          <span class="pill g">1 paratha 80–100g</span>
+          <span class="pill y">5 egg whites</span>
+          <span class="pill">Curd 200g</span>
+        </div>
+        <p class="note">No extra butter/ghee. Low-oil only.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lunch options -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Office Lunch Rule</div>
+    <div class="alert" style="margin-bottom:14px;">
+      <span class="alert-icon">📌</span>
+      <div>Old habit: 3+ roti + rice = calorie overflow. <strong>New rule: Pick ONE carb — either roti OR rice, not both in large qty.</strong></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Situation</th><th>Plate</th></tr></thead>
+      <tbody>
+        <tr><td>Roti lunch</td><td>2 rotis (90–100g) + Sabzi 200–250g + Dal 80–120g + Curd</td></tr>
+        <tr><td>Rice lunch</td><td>Rice 150g + Sabzi 200–250g + Dal 100–120g + Curd</td></tr>
+        <tr><td>Cafeteria forces both</td><td>1 roti + Rice 80–100g + Sabzi + Dal 80–100g</td></tr>
+        <tr><td class="bold">Chicken (Sat/Sun)</td><td>Tandoori/tikka 150–170g + 1–2 rotis or rice 120–150g + Salad</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Night cravings -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-r"></span>Night Craving Replacements</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Craving</th><th>Replace With</th></tr></thead>
+      <tbody>
+        <tr><td>Chips / Namkeen</td><td>Roasted makhana 25g</td></tr>
+        <tr><td>Sweet / Chocolate</td><td>Curd/Greek yogurt 150–200g + cinnamon</td></tr>
+        <tr><td>Chocolate specifically</td><td>1 small piece dark chocolate (not daily)</td></tr>
+        <tr><td>Diet Coke</td><td>Cold water + lemon, jeera water, non-carbonated electrolyte</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 2 — WORKOUT
+═══════════════════════════════════════════════ -->
+<section id="tab-workout" class="tab-panel">
+
+  <p class="section-title">Mon–Fri Training</p>
+  <h2 class="section-heading">12-Week <span class="hl-b">Workout Plan</span></h2>
+
+  <div class="alert green">
+    <span class="alert-icon">✅</span>
+    <div>No HIIT, no burpees, no jumping circuits. Progressive strength + incline walking for belly/waist fat loss.</div>
+  </div>
+
+  <!-- Summary -->
+  <div class="grid-2" style="margin-bottom:18px;">
+    <div class="metric-box"><div class="metric-val">75–90</div><div class="metric-lbl">Min/session</div></div>
+    <div class="metric-box"><div class="metric-val">5 days</div><div class="metric-lbl">Mon–Fri</div></div>
+    <div class="metric-box"><div class="metric-val">Zone 2</div><div class="metric-lbl">Cardio intensity</div></div>
+    <div class="metric-box"><div class="metric-val">12 wks</div><div class="metric-lbl">Total duration</div></div>
+  </div>
+
+  <!-- Weekly schedule -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Weekly Schedule</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Day</th><th>Workout</th><th>Cardio</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>Upper Body — Strength + V-Taper</td><td>25–30 min incline walk</td></tr>
+        <tr><td>Tuesday</td><td>Lower Body — Strength + Core</td><td>20–25 min incline walk</td></tr>
+        <tr><td>Wednesday</td><td>Upper Body — Hypertrophy + Posture</td><td>35–40 min incline walk</td></tr>
+        <tr><td>Thursday</td><td>Lower Body — Posterior Chain + Core</td><td>25–30 min incline walk</td></tr>
+        <tr><td>Friday</td><td>Full Body — Definition + Arms + Core</td><td>35–45 min incline walk</td></tr>
+        <tr><td style="color:var(--muted)">Saturday</td><td style="color:var(--muted)">Rest</td><td style="color:var(--muted)">Optional easy walk</td></tr>
+        <tr><td style="color:var(--muted)">Sunday</td><td style="color:var(--muted)">Rest + Progress check</td><td style="color:var(--muted)">Optional easy walk</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Daily workout cards — collapsible -->
+  <p class="section-title" style="margin-top:28px;">Exercise Details</p>
+  <h3 class="section-heading" style="font-size:1.3rem;">Daily <span class="hl-b">Workouts</span></h3>
+
+  <!-- MONDAY -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><div class="day-name">Monday</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Upper Body Strength + V-Taper</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="day-tag tag-upper">Upper</span><span class="chev">▼</span></div>
+    </div>
+    <div class="day-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>DB Chest Press</td><td>4 × 6–10</td><td>Main heavy chest</td></tr>
+          <tr><td>Lat Pulldown</td><td>4 × 8–12</td><td>Pull elbows down</td></tr>
+          <tr><td>Chest-Supported Row</td><td>3 × 8–12</td><td>Back thickness</td></tr>
+          <tr><td>Incline DB/Machine Press</td><td>3 × 8–12</td><td>Upper chest</td></tr>
+          <tr><td>Cable Lateral Raise</td><td>4 × 12–20</td><td>Shoulder width</td></tr>
+          <tr><td>Rear Delt Fly Machine</td><td>3 × 15–20</td><td>Posture + rear shoulder</td></tr>
+          <tr><td>Rope Triceps Pushdown</td><td>2 × 10–15</td><td>Controlled</td></tr>
+          <tr><td>Cable Curl</td><td>2 × 10–15</td><td>No swinging</td></tr>
+          <tr><td>Pallof Press</td><td>2 × 12/side</td><td>Core stability</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pills" style="margin-top:10px;">
+        <span class="pill b">Incline treadmill 25–30 min after</span>
+        <span class="pill y">Rest 75–90 sec on main lifts</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><div class="day-name">Tuesday</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Lower Body Strength + Core</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="day-tag tag-lower">Lower</span><span class="chev">▼</span></div>
+    </div>
+    <div class="day-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Leg Press</td><td>4 × 8–12</td><td>Main heavy lower lift</td></tr>
+          <tr><td>Hack Squat / Smith Squat</td><td>3 × 8–10</td><td>Controlled depth</td></tr>
+          <tr><td>Seated/Lying Hamstring Curl</td><td>3 × 10–15</td><td>Slow negative</td></tr>
+          <tr><td>Leg Extension</td><td>3 × 12–15</td><td>Squeeze quads</td></tr>
+          <tr><td>Hip Thrust Machine</td><td>3 × 10–12</td><td>Glutes + posture</td></tr>
+          <tr><td>Standing/Seated Calf Raise</td><td>4 × 12–20</td><td>Full stretch</td></tr>
+          <tr><td>Dead Bug</td><td>2 × 10/side</td><td>Core control</td></tr>
+          <tr><td>Front Plank</td><td>2 × 30–45 sec</td><td>No sagging</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pills" style="margin-top:10px;"><span class="pill b">Incline treadmill 20–25 min after</span></div>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><div class="day-name">Wednesday</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Upper Body Hypertrophy + Posture</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="day-tag tag-upper">Upper</span><span class="chev">▼</span></div>
+    </div>
+    <div class="day-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Incline DB/Machine Press</td><td>3 × 8–12</td><td>Upper chest</td></tr>
+          <tr><td>Assisted Pull-Up / Neutral Pulldown</td><td>3 × 10–12</td><td>Back width</td></tr>
+          <tr><td>Incline Chest-Supported Row</td><td>3 × 10–15</td><td>Upper back + posture</td></tr>
+          <tr><td>Pec Deck / Cable Fly</td><td>2–3 × 12–15</td><td>Chest shape</td></tr>
+          <tr><td>Machine Shoulder Press</td><td>2 × 8–12</td><td>Do not ego lift</td></tr>
+          <tr><td>Lateral Raise Machine</td><td>4 × 12–20</td><td>Shoulder cap</td></tr>
+          <tr><td>Face Pull</td><td>3 × 15–20</td><td>Shoulder health</td></tr>
+          <tr><td>Rope Hammer Curl</td><td>3 × 12–15</td><td>Arms</td></tr>
+          <tr><td>Overhead Rope Triceps Extension</td><td>3 × 12–15</td><td>Long-head triceps</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pills" style="margin-top:10px;"><span class="pill b">Incline treadmill 35–40 min after</span></div>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><div class="day-name">Thursday</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Lower Body + Posterior Chain + Core</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="day-tag tag-lower">Lower</span><span class="chev">▼</span></div>
+    </div>
+    <div class="day-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>DB Romanian Deadlift / Back Extension</td><td>3 × 8–12</td><td>Neutral back</td></tr>
+          <tr><td>Leg Press (feet slightly higher)</td><td>3 × 10–12</td><td>Glute/ham focus</td></tr>
+          <tr><td>Hamstring Curl</td><td>4 × 10–15</td><td>Main hamstring work</td></tr>
+          <tr><td>Glute Kickback Machine</td><td>3 × 12–15/side</td><td>Controlled</td></tr>
+          <tr><td>Leg Extension</td><td>2 × 15–20</td><td>Pump set</td></tr>
+          <tr><td>Abductor Machine</td><td>2–3 × 15–20</td><td>Hip stability</td></tr>
+          <tr><td>Adductor Machine</td><td>2–3 × 15–20</td><td>Inner thigh control</td></tr>
+          <tr><td>Cable Crunch</td><td>3 × 12–15</td><td>Abs</td></tr>
+          <tr><td>Pallof Press</td><td>2 × 12/side</td><td>Waist/core control</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pills" style="margin-top:10px;"><span class="pill b">Incline treadmill 25–30 min after</span></div>
+    </div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div><div class="day-name">Friday</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Full Body Definition + Arms + Core</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="day-tag tag-full">Full</span><span class="chev">▼</span></div>
+    </div>
+    <div class="day-body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Chest-Supported Row</td><td>3 × 8–12</td><td>Choose one variation</td></tr>
+          <tr><td>DB/Machine Chest Press</td><td>3 × 8–12</td><td>Moderate weight</td></tr>
+          <tr><td>Cable Lat Pullover</td><td>3 × 12–15</td><td>V-taper</td></tr>
+          <tr><td>Lateral Raise</td><td>3 × 15–20</td><td>Shoulder width</td></tr>
+          <tr><td>Leg Press Light Pump</td><td>2 × 15–20</td><td>Do not go heavy</td></tr>
+          <tr><td>Rear Delt Fly</td><td>2–3 × 15–20</td><td>Posture</td></tr>
+          <tr><td>Cable Curl + Rope Pushdown Superset</td><td>3 × 12–15 each</td><td>Arms finisher</td></tr>
+          <tr><td>Captain's Chair Knee Raise</td><td>3 × 8–12</td><td>Lower abs</td></tr>
+          <tr><td>Plank</td><td>2 × 45 sec</td><td>Core finish</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pills" style="margin-top:10px;"><span class="pill b">Incline treadmill 35–45 min after</span></div>
+    </div>
+  </div>
+
+  <!-- Cardio progression -->
+  <div class="card" style="margin-top:24px;">
+    <div class="card-title"><span class="dot dot-g"></span>Incline Treadmill Progression (Zone 2)</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Phase</th><th>Incline</th><th>Speed</th><th>Weekly Cardio</th></tr></thead>
+      <tbody>
+        <tr><td>Weeks 1–2</td><td>4–6%</td><td>4.8–5.5 km/h</td><td>145–160 min</td></tr>
+        <tr><td>Weeks 3–4</td><td>5–7%</td><td>5.0–5.7 km/h</td><td>160–170 min</td></tr>
+        <tr><td class="stop">Week 5 (Deload)</td><td>Easy</td><td>Easy pace</td><td>120–140 min</td></tr>
+        <tr><td>Weeks 6–8</td><td>6–8%</td><td>5.2–5.8 km/h</td><td>170–185 min</td></tr>
+        <tr><td class="bold">Weeks 9–12</td><td>7–10%</td><td>5.2–6.0 km/h</td><td>180–200 min</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Progression rule -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Progressive Overload Rule</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Situation</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Can't hit lower rep range</td><td>Keep same weight</td></tr>
+        <tr><td>Hit top reps on all sets</td><td>Increase weight next week</td></tr>
+        <tr><td>Big machines</td><td>+2.5–5 kg</td></tr>
+        <tr><td>Dumbbells</td><td>+1–2.5 kg per dumbbell</td></tr>
+        <tr><td>Isolation exercises</td><td>Increase reps first, then weight</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Step targets -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Step Target Plan</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Week</th><th>Daily Steps</th></tr></thead>
+      <tbody>
+        <tr><td>Week 1</td><td>5,000</td></tr>
+        <tr><td>Week 2</td><td>6,000</td></tr>
+        <tr><td>Weeks 3–4</td><td>7,000</td></tr>
+        <tr><td>Weeks 5–8</td><td>8,000</td></tr>
+        <tr><td class="bold">Weeks 9–12</td><td>8,500–9,000</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Best method: 10 min walk after lunch + 10 min walk after dinner.</p>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 3 — GROOMING
+═══════════════════════════════════════════════ -->
+<section id="tab-grooming" class="tab-panel">
+
+  <p class="section-title">30-Day Lookmaxxing</p>
+  <h2 class="section-heading">Grooming &amp; <span class="hl-y">Skincare Plan</span></h2>
+
+  <div class="alert">
+    <span class="alert-icon">💡</span>
+    <div>Skin type: oily, occasional pimples, pores/texture, dullness, under-eye tired look, scalp dandruff, underarm/neck pigmentation.</div>
+  </div>
+
+  <!-- Morning skincare -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Morning Routine — 5 Minutes</div>
+    <div class="routine-step"><div class="step-num">1</div><div><div class="step-text">Gentle cleanser — wash face</div></div></div>
+    <div class="routine-step"><div class="step-num">2</div><div><div class="step-text">Niacinamide 5% serum — 2–3 drops</div><div class="step-sub">Helps oil, pores, and uneven tone</div></div></div>
+    <div class="routine-step"><div class="step-num">3</div><div><div class="step-text">Gel moisturiser — thin layer only</div></div></div>
+    <div class="routine-step"><div class="step-num">4</div><div><div class="step-text">Matte sunscreen SPF 50 — 2-finger amount on face + neck</div><div class="step-sub">⚠️ This is the most important step. Do not skip.</div></div></div>
+    <div class="routine-step"><div class="step-num">5</div><div><div class="step-text">SPF lip balm daily</div></div></div>
+  </div>
+
+  <!-- Night routine -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Night Routine — 7 Minutes</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Night Type</th><th>Steps</th></tr></thead>
+      <tbody>
+        <tr><td>Normal night</td><td>Cleanser → Moisturiser</td></tr>
+        <tr><td class="bold">Retinol night (2×/week)</td><td>Cleanser → Moisturiser → Pea-size Re'equil retinol → Moisturiser</td></tr>
+        <tr><td>SA wash night (3×/week)</td><td>Derma Co SA face wash → Moisturiser</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Start retinol slowly — irritation is common if you rush it.</p>
+  </div>
+
+  <!-- Products -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-g"></span>Current Products — Keep / Stop</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Product</th><th>Verdict</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Derma Co 1% SA Face Wash</td><td class="bold">✅ Keep</td><td>Night / post-gym 3×/week</td></tr>
+        <tr><td>Nivea Men Dark Spot Facewash</td><td class="stop">❌ Stop on face</td><td>Use on body if finishing it</td></tr>
+        <tr><td>Neutrogena UltraSheer SPF 50+</td><td class="bold">Use until finished</td><td>Good protection, upgrade to matte next</td></tr>
+        <tr><td>Pond's Light Moisturiser</td><td class="stop">Not ideal for oily face</td><td>Use on body/neck</td></tr>
+        <tr><td>Re'equil 0.1% Retinol Night Cream</td><td class="bold">✅ Keep</td><td>2 nights/week only</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Buy list -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Products to Buy</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Need</th><th>Best Pick</th><th>Backup</th></tr></thead>
+      <tbody>
+        <tr><td>Gentle cleanser</td><td>Bioderma Sébium Gel</td><td>Cetaphil Oily Skin Cleanser</td></tr>
+        <tr><td>Moisturiser</td><td>Sebamed Clear Face Care Gel</td><td>Minimalist Vitamin B5 Gel</td></tr>
+        <tr><td>Sunscreen</td><td>Re'equil Ultra Matte Dry Touch SPF 50</td><td>UV Doux SPF 50 / Acne-UV Gel</td></tr>
+        <tr><td>Oil/pores serum</td><td>Minimalist 5% Niacinamide</td><td>The Ordinary Niacinamide</td></tr>
+        <tr><td>Lip balm (day)</td><td>Sebamed Lip Defense SPF 30</td><td>Any SPF lip balm</td></tr>
+        <tr><td>Lip balm (night)</td><td>Vaseline Lip Therapy</td><td>Nivea Original balm</td></tr>
+      </tbody>
+    </table></div>
+    <div class="alert red" style="margin-top:14px;margin-bottom:0;">
+      <span class="alert-icon">🚫</span>
+      <div>Do NOT start Vitamin C, retinol, azelaic acid, and salicylic acid all together. Introduce one at a time.</div>
+    </div>
+  </div>
+
+  <!-- Hair & scalp -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Hair + Dandruff Plan (Ketoconazole)</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Day</th><th>Routine</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>Keto lotion on scalp → leave 3–5 min (if wash-off) → rinse</td></tr>
+        <tr><td>Wednesday</td><td>Mild shampoo after gym/sweat</td></tr>
+        <tr><td>Friday/Saturday</td><td>Keto lotion again</td></tr>
+        <tr><td class="stop">PRP Day</td><td>No gym, no sweat, no mousse, no oil</td></tr>
+        <tr><td class="stop">24–48 hr after PRP</td><td>Gentle only. No scratching scalp.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Beard -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Beard Plan — Sharper Jawline</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Area</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td>Cheeks</td><td>3–4 mm</td></tr>
+        <tr><td>Jaw / Chin</td><td>5–6 mm</td></tr>
+        <tr><td>Moustache</td><td>3–4 mm</td></tr>
+        <tr><td class="stop">Neck below neckline</td><td>Clean shaved</td></tr>
+      </tbody>
+    </table></div>
+    <div class="alert green" style="margin-top:14px;margin-bottom:0;">
+      <span class="alert-icon">💈</span>
+      <div><strong>Barber brief:</strong> "Textured crop, soft fringe, low-to-mid taper. No high skin fade, no middle partition, no gel. Keep front slightly forward."</div>
+    </div>
+  </div>
+
+  <!-- Underarm -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-r"></span>Underarm + Neck Pigmentation</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Step</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Underarm hair</td><td>Trim to 1–2 mm. Don't shave.</td></tr>
+        <tr><td>After bath</td><td>Completely dry before clothes.</td></tr>
+        <tr><td class="stop">Avoid</td><td>Lemon, baking soda, scrubs, perfume directly on underarms</td></tr>
+        <tr><td>Odor control</td><td>Nivea Men Sensitive / Nivea Silver Protect roll-on</td></tr>
+        <tr><td>Strong odor after gym</td><td>Benzoyl peroxide wash 2.5–5%, 2–3×/week</td></tr>
+        <tr><td>Pigmentation (after 2 wks)</td><td>Minimalist / Chemist at Play AHA underarm roll-on, 2–3 nights/week</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Perfume -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-g"></span>Perfume Picks</div>
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;">Daily (~₹1,500)</div>
+    <div class="pills" style="margin-bottom:14px;">
+      <span class="pill g">Ajmal Kuro — Sauvage-style fresh spicy</span>
+      <span class="pill g">Skinn Raw by Titan — fresh aquatic</span>
+      <span class="pill g">Lattafa Fakhar — modern fresh sweet</span>
+      <span class="pill g">Maison Alhambra Yeah! — YSL Y-style</span>
+    </div>
+    <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;">Occasion (~₹3,000)</div>
+    <div class="pills">
+      <span class="pill y">Afnan 9PM — sweet loud date/night</span>
+      <span class="pill y">Lattafa Asad — spicy bold masculine</span>
+      <span class="pill y">Armaf CDNI — smoky citrus premium</span>
+      <span class="pill y">Rasasi Hawas — fresh sweet aquatic</span>
+    </div>
+    <p class="note" style="margin-top:12px;">Max 4 sprays: 1 each side neck + 1 chest + 1 back of neck. Never on underarms.</p>
+  </div>
+
+  <!-- Oral -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Teeth + Breath Routine</div>
+    <div class="routine-step"><div class="step-num">AM</div><div><div class="step-text">Brush 2 min → Tongue cleaner → Water</div></div></div>
+    <div class="routine-step"><div class="step-num">PM</div><div><div class="step-text">After lunch: rinse mouth + sugar-free gum/mint</div></div></div>
+    <div class="routine-step"><div class="step-num">NT</div><div><div class="step-text">Brush 2 min → Floss/water floss → Alcohol-free mouthwash</div></div></div>
+  </div>
+
+  <!-- 30-day week plan -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>30-Day Week-by-Week Plan</div>
+    <div class="week-band"><div class="wk-num">W1</div><div><div class="wk-desc">Reset</div><div class="wk-label">Start skincare, sunscreen daily, oral routine, roll-on, keto lotion 2×/week</div></div></div>
+    <div class="week-band"><div class="wk-num">W2</div><div><div class="wk-desc">Grooming Upgrade</div><div class="wk-label">Get haircut, shape beard, start compact powder for photos, trim underarms</div></div></div>
+    <div class="week-band"><div class="wk-num">W3</div><div><div class="wk-desc">Actives</div><div class="wk-label">Start retinol 2×/week, continue niacinamide, add AHA underarm roll-on 2×/week</div></div></div>
+    <div class="week-band"><div class="wk-num">W4</div><div><div class="wk-desc">Review</div><div class="wk-label">Compare photos, check dandruff/odor/skin shine, decide if peel/laser is needed</div></div></div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 4 — SUPPLEMENTS
+═══════════════════════════════════════════════ -->
+<section id="tab-supplements" class="tab-panel">
+
+  <p class="section-title">Daily Protocol</p>
+  <h2 class="section-heading">Supplement <span class="hl-g">Timing Plan</span></h2>
+
+  <div class="alert green">
+    <span class="alert-icon">💊</span>
+    <div>Supplements are supporting your plan. Food comes first. Creatine is non-negotiable to continue.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Daily Supplement Schedule</div>
+    <div class="supp-row">
+      <span class="supp-time-badge">After Breakfast</span>
+      <div><div class="supp-name">Vitamin B12</div><div class="supp-note">Your B12 is low — continue daily</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge">After Breakfast</span>
+      <div><div class="supp-name">Biotin</div><div class="supp-note">Take with food. Inform lab before blood tests — biotin can interfere with results.</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge">With Lunch</span>
+      <div><div class="supp-name">Creatine 5g</div><div class="supp-note">Continue daily. Take with food/water, not empty stomach. Consistency &gt; timing.</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge">With Lunch/Dinner</span>
+      <div><div class="supp-name">Omega-3 (1 capsule)</div><div class="supp-note">Take with a fat-containing meal to reduce fishy burps</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge">Weekly (with fat-containing meal)</span>
+      <div><div class="supp-name">Vitamin D3 60,000 IU</div><div class="supp-note">As doctor prescribed. Vitamin D is very low (8.1 ng/mL). Do NOT continue high-dose indefinitely without follow-up test.</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge">Night</span>
+      <div><div class="supp-name">Magnesium Glycinate</div><div class="supp-note">After dinner or 30–60 min before sleep</div></div>
+    </div>
+    <div class="supp-row">
+      <span class="supp-time-badge" style="background:rgba(240,96,112,0.1);color:var(--accent4);border-color:rgba(240,96,112,0.25);">⏸ Pause 7 days</span>
+      <div><div class="supp-name">Isabgol</div><div class="supp-note">Bowel movement is normal — not needed daily. If using, take after a meal, away from other supplements/medicines.</div></div>
+    </div>
+  </div>
+
+  <div class="alert red">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Whey Concentrate:</strong> Pause for 7 days. After 7 days — if bloating improved, switch to Whey Isolate. Take ½ scoop with water (not milk) after breakfast, and track bloating for 24 hours before increasing.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 5 — TRACKING
+═══════════════════════════════════════════════ -->
+<section id="tab-tracking" class="tab-panel">
+
+  <p class="section-title">14-Day Daily Log</p>
+  <h2 class="section-heading">Progress <span class="hl-b">Tracking</span></h2>
+
+  <!-- Daily checklist -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-g"></span>Daily Gym Checklist</div>
+    <ul class="checklist">
+      <li><span class="check-icon">⬜</span> Warm-up done (5 min treadmill + mobility)</li>
+      <li><span class="check-icon">⬜</span> Main workout completed</li>
+      <li><span class="check-icon">⬜</span> Cardio completed</li>
+      <li><span class="check-icon">⬜</span> Steps target hit</li>
+      <li><span class="check-icon">⬜</span> Weights + reps logged</li>
+      <li><span class="check-icon">⬜</span> No burpees / HIIT</li>
+      <li><span class="check-icon">⬜</span> Sleep target attempted</li>
+      <li><span class="check-icon">⬜</span> No Diet Coke / soda / SF gum</li>
+      <li><span class="check-icon">⬜</span> 2.5–3L water consumed</li>
+    </ul>
+  </div>
+
+  <!-- Metrics to track -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Metrics to Track</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Metric</th><th>Frequency</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>Morning weight</td><td>Daily</td><td>After washroom, before food</td></tr>
+        <tr><td>Waist measurement</td><td>2×/week</td><td>Around belly button</td></tr>
+        <tr><td>Bloating score</td><td>Daily</td><td>1–10 after dinner</td></tr>
+        <tr><td>Acidity score</td><td>Daily</td><td>1–10</td></tr>
+        <tr><td>Diet Coke / Whey</td><td>Daily</td><td>Yes / No</td></tr>
+        <tr><td>Steps</td><td>Daily</td><td>Phone/watch</td></tr>
+        <tr><td>Sleep time</td><td>Daily</td><td>Track honestly</td></tr>
+        <tr><td>Progress photos</td><td>Every 2 weeks</td><td>Front / Side / Back</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Expected timeline -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-b"></span>Expected Progress Timeline</div>
+    <div class="week-band">
+      <div class="wk-num" style="color:var(--accent4);">7d</div>
+      <div><div class="wk-desc">Less bloating, burping, stomach tightness</div><div class="wk-label">If triggers are correctly identified and removed</div></div>
+    </div>
+    <div class="week-band">
+      <div class="wk-num">4w</div>
+      <div><div class="wk-desc">Visible face + waist improvement</div><div class="wk-label">If calories and steps stay consistent</div></div>
+    </div>
+    <div class="week-band" style="background:linear-gradient(90deg,rgba(61,232,160,0.12),rgba(91,156,246,0.06));border-color:rgba(61,232,160,0.25);">
+      <div class="wk-num" style="color:var(--accent2);">8w</div>
+      <div><div class="wk-desc">~3–5 kg fat loss, maintain strength</div><div class="wk-label">Target goal if plan followed consistently</div></div>
+    </div>
+  </div>
+
+  <!-- Sunday checkin -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-y"></span>Sunday Weekly Check-In</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Weight average</td><td>0.4–0.7 kg/week drop</td></tr>
+        <tr><td>Waist at navel</td><td>Down every 2–3 weeks</td></tr>
+        <tr><td>Photos</td><td>Every 2 weeks</td></tr>
+        <tr><td>Steps average</td><td>Hit weekly target</td></tr>
+        <tr><td>Cardio minutes</td><td>150+ min/week</td></tr>
+        <tr><td>Strength</td><td>At least 2–3 exercises improving</td></tr>
+        <tr><td>Burping / Acidity</td><td>Should slowly reduce</td></tr>
+        <tr><td>Energy</td><td>Should stay good</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">If weight is stuck for 2 weeks but waist is reducing — continue. Recomposition is happening.</p>
+  </div>
+
+  <!-- Key rules -->
+  <div class="card">
+    <div class="card-title"><span class="dot dot-g"></span>Your 10 Non-Negotiable Rules</div>
+    <ul class="checklist">
+      <li><span class="check-icon">💊</span> Pause whey concentrate for 7 days</li>
+      <li><span class="check-icon">💪</span> Continue creatine 5g/day with food</li>
+      <li><span class="check-icon">🚫</span> No Diet Coke, soda, sugar-free gum for 7 days</li>
+      <li><span class="check-icon">🍽️</span> Lunch: do not eat 3+ roti + rice together</li>
+      <li><span class="check-icon">🌙</span> Dinner: 2 rotis max, add egg whites</li>
+      <li><span class="check-icon">🥛</span> Use curd/Greek yogurt for protein and cravings</li>
+      <li><span class="check-icon">🚶</span> Walk 6,000 steps minimum daily</li>
+      <li><span class="check-icon">🛢️</span> Reduce oily/fried food strongly</li>
+      <li><span class="check-icon">📊</span> Track bloating and acidity daily</li>
+      <li><span class="check-icon">✅</span> After 7 days, test whey isolate vs concentrate</li>
+    </ul>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  Personal health plan for Saurabh · 12-Week Transformation · Built May 2026
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleDay(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
